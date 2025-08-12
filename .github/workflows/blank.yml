@@ -1,0 +1,173 @@
+# This is a basic workflow to help you get started with Actions
+
+name: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: ubuntu-latest
+
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
+      - uses: actions/checkout@v4
+
+      # Runs a single command using the runners shell
+      - name: Run a one-line script
+        run: echo Hello, world!
+
+      # Runs a set of commands using the runners shell
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, #include <Servo.h>
+Servo S;
+Servo myservo;
+#define solPin A1 // порт для подключения датчика
+#define ledPin 9 // порт для подключения светодиода
+//+ к фоторезистору
+int sol;
+int minsol;
+int pos = 0;
+int C1 = 10;
+int C2 = 11;
+int F = A4;
+//+ к терморезистору
+
+int T = A5;
+void setup() {
+Serial.begin(9600);
+
+   pinMode(solPin, INPUT);
+   pinMode(ledPin, OUTPUT);
+  S.attach(13);
+  pinMode(F, INPUT);
+  pinMode(C1, OUTPUT);
+  pinMode(C2, OUTPUT);
+  Serial.begin(9600);
+  pinMode(T, INPUT);
+  pinMode(pos = 0, OUTPUT);
+}
+void loop(){ 
+ sol = analogRead(solPin);
+   Serial.print("sol = ");
+   Serial.println(sol);
+if (sol > minsol) { digitalWrite(ledPin, LOW); }
+   if (sol < minsol) { digitalWrite(ledPin, HIGH); }
+{
+  delay(0);
+for(pos = 0; pos < 180;pos += 1){
+  myservo.write(pos);
+  delay (15);
+}
+  for(pos = 180; pos>=1;pos-1) {
+  myservo.write(pos);
+  delay(15);
+{
+  
+  int A = analogRead(A4);
+  if (analogRead(A4) > 500) {
+    digitalWrite(C1, HIGH); }
+  else { digitalWrite(C1, LOW); }
+  delay(100);
+  if (analogRead(A4) > 700) { digitalWrite(C2, HIGH); }
+  else { digitalWrite(C2, LOW); }
+  delay(100);
+  Serial.print("F");
+  Serial.print("**");
+  Serial.println(A);
+  delay(10);
+  int B = analogRead(A5);
+  if (analogRead(A5) < 497) {
+    for (int i = 0; i < 90; i++ )
+      S.write(i);
+    delay(20); }
+  else { for (int i = 90; i > 0; i-- )
+      S.write(i);
+    delay(20);
+    delay(100); }
+  if (analogRead(A5) > 440) { digitalWrite(pos = 0, HIGH); }
+  else { digitalWrite(pos = 0, LOW);}
+  delay(100);
+  Serial.print("T");
+  Serial.print("**");
+  Serial.print(B);
+  delay(10);
+  Serial.print("------");}#include <Servo.h>
+Servo S;
+#define solPin A1 // порт для подключения датчика
+#define ledPin 13 // порт для подключения светодиода
+//+ к фоторезистору
+int minsol = 800; // минимальное значение влажности почвы
+int sol;
+int C1 = 10;
+int C2 = 11;
+int F = A4;
+//+ к терморезистору
+int T = A5;
+void setup() {
+Serial.begin(9600);
+
+   pinMode(solPin, INPUT);
+   pinMode(ledPin, OUTPUT);
+  S.attach(9);
+  pinMode(F, INPUT);
+  pinMode(C1, OUTPUT);
+  pinMode(C2, OUTPUT);
+  Serial.begin(9600);
+  pinMode(T, INPUT);
+ ;
+}
+void loop(){ 
+ sol = analogRead(solPin);
+   Serial.print("sol = ");
+   Serial.println(sol);
+if (sol < minsol) { digitalWrite(ledPin, LOW); }
+   if (sol > minsol) { digitalWrite(ledPin, HIGH); }
+
+   delay(1000);
+
+
+  
+  int A = analogRead(A4);
+  if (analogRead(A4) < 500) {
+    digitalWrite(C1, HIGH); }
+  else { digitalWrite(C1, LOW); }
+  delay(100);
+  if (analogRead(A4) < 260) { digitalWrite(C2, HIGH); }
+  else { digitalWrite(C2, LOW); }
+  delay(100);
+  Serial.print("F");
+  Serial.print("**");
+  Serial.println(A);
+  delay(10);
+  int B = analogRead(A5);
+  if (analogRead(A5) > 430) {
+    for (int i = 0; i < 90; i++ )
+      S.write(i);
+    delay(20); }
+  else { for (int i = 90; i > 0; i-- )
+      S.write(i);
+    delay(20);
+    delay(100); }
+  if (analogRead(A5) > 450) 
+  delay(100);
+  Serial.print("T");
+  Serial.print("**");
+  Serial.print(B);
+  delay(10);
+  Serial.print("------");
+}
